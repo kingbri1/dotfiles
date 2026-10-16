@@ -20,13 +20,24 @@ zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 # Aliases
 alias ls='ls --color'
 zedit() {
-  local target="${1:-$PWD}"
+    local target="${1:-$PWD}"
+    local cwd
 
-  if [[ -d "$target" ]]; then
-    target="$(cd "$target" && pwd)"
-  fi
+    if [[ -d "$target" ]]; then
+        target="$(cd "$target" && pwd)"
+        cwd="$target"
+    else
+        local dir="${target:h}"
+        local file="${target:t}"
 
-  ZELLIJ_EDITOR_TARGET="$target" zellij --layout editor
+        dir="$(cd "$dir" && pwd)" || return 1
+        target="$dir/$file"
+        cwd="$dir"
+    fi
+
+    ZELLIJ_EDITOR_TARGET="$target" \
+    ZELLIJ_EDITOR_CWD="$cwd" \
+    zellij --layout editor
 }
 
 # Shell integrations
@@ -45,8 +56,9 @@ TRANSIENT_PROMPT_TRANSIENT_PROMPT='$(starship module character)'
 # Keybindings
 bindkey '^f' autosuggest-accept
 
-# Auto-start zellij
+# Auto-start zellij only in SSH shells
 if [[ -o interactive ]] \
+    && [[ -n "$SSH_TTY" ]] \
     && [[ -z "$ZELLIJ" ]] \
     && [[ -z "$NO_ZELLIJ" ]] \
     && command -v zellij >/dev/null 2>&1; then
