@@ -9,9 +9,6 @@ mise_global_root = '{{ env.USERPROFILE }}\.config\mise'
 "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1" = {}
 "~/AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json" = {}
 
-[bootstrap.hooks.pre-packages]
-run = "set PSModulePath=&& powershell.exe {{ vars.mise_global_root }}/windows/bootstrap.ps1"
-
 [bootstrap.repos]
 "~/AppData/Local/nvim" = { url = "https://github.com/kingbri1/kickstart.nvim" }
 
@@ -19,5 +16,8 @@ run = "set PSModulePath=&& powershell.exe {{ vars.mise_global_root }}/windows/bo
 "winget:Chocolatey.Chocolatey" = "latest"
 "winget:Microsoft.PowerShell" = "latest"
 "winget:Git.Git" = "latest"
-"scoop:nerd-fonts/JetBrainsMono-NF" = "latest"
+"winget:DEVCOM.JetBrainsMonoNerdFont" = "latest"
 "scoop:extras/psfzf" = "latest"
+
+[bootstrap.hooks.post-packages]
+run = "set PSModulePath=&& pwsh.exe {{ vars.mise_global_root }}/windows/post-packages.ps1"
