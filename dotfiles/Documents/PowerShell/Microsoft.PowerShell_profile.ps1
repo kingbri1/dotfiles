@@ -23,16 +23,34 @@ function Invoke-Starship-TransientFunction {
 
 Enable-TransientPrompt
 
-# fzf
-Import-Module PSFzf
+# fzf - Lazy loading
+function Initialize-PSFzf {
+    if (-not (Get-Module PSFzf)) {
+        Import-Module PSFzf -Global -ErrorAction Stop
+    }
 
-Set-PsFzfOption `
-    -PSReadlineChordProvider 'Ctrl+t' `
-    -PSReadlineChordReverseHistory 'Ctrl+r'
+    Set-PsFzfOption `
+        -PSReadlineChordProvider 'Ctrl+t' `
+        -PSReadlineChordReverseHistory 'Ctrl+r' `
+        -TabExpansion
 
-# fzf-powered tab completion
-Set-PsFzfOption -TabExpansion
+    Set-PSReadLineKeyHandler -Key Tab -ScriptBlock {
+        Invoke-FzfTabCompletion
+    }
+}
+
+Set-PSReadLineKeyHandler -Key 'Ctrl+t' -ScriptBlock {
+    Initialize-PSFzf
+    Invoke-FzfPsReadlineHandlerProvider
+}
+
+Set-PSReadLineKeyHandler -Key 'Ctrl+r' -ScriptBlock {
+    Initialize-PSFzf
+    Invoke-FzfPsReadlineHandlerHistory
+}
+
 Set-PSReadLineKeyHandler -Key Tab -ScriptBlock {
+    Initialize-PSFzf
     Invoke-FzfTabCompletion
 }
 
@@ -100,13 +118,13 @@ function Enter-VsDev {
 
 Set-Alias vsdev Enter-VsDev
 
-if (
-    -not [Console]::IsInputRedirected -and
-    -not [Console]::IsOutputRedirected -and
-    -not $env:ZELLIJ -and
-    -not $env:NO_ZELLIJ -and
-    (Get-Command zellij -ErrorAction SilentlyContinue)
-) {
-    zellij
-    exit
-}
+# if (
+#     -not [Console]::IsInputRedirected -and
+#     -not [Console]::IsOutputRedirected -and
+#     -not $env:ZELLIJ -and
+#     -not $env:NO_ZELLIJ -and
+#     (Get-Command zellij -ErrorAction SilentlyContinue)
+# ) {
+#     zellij
+#     exit
+# }
