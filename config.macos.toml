@@ -9,6 +9,8 @@
 
 [tools]
 xcbeautify = "latest"
+lima = "latest"
+colima = "latest"
 xcodegen = "latest"
 swiftformat = "latest"
 swiftlint = "latest"

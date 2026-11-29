@@ -22,8 +22,8 @@ variants = [
 ]
 
 [tools]
+cargo-binstall = "latest"
 cmake = "latest"
-deno = "latest"
 docker-cli = "latest"
 docker-compose = "latest"
 fd = "latest"
@@ -43,8 +43,14 @@ zellij = "latest"
 zoxide = "latest"
 pnpm = "latest"
 exiftool = "latest"
+cloudflared = "latest"
+
 "npm:typescript" = "7"
 "npm:tsx" = "latest"
 "npm:@biomejs/biome" = "latest"
 "pypi:ruff" = "latest"
 "pypi:basedpyright" = "latest"
+"cargo:distant" = "latest"
+
+[bootstrap.packages]
+"brew-cask:qt-creator" = "latest"
