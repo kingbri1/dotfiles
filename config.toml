@@ -50,7 +50,6 @@ cloudflared = "latest"
 "npm:@biomejs/biome" = "latest"
 "pypi:ruff" = "latest"
 "pypi:basedpyright" = "latest"
-"cargo:distant" = "latest"
 
 [bootstrap.packages]
 "brew-cask:qt-creator" = "latest"
