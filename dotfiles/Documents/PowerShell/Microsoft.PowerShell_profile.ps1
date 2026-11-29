@@ -59,6 +59,18 @@ Invoke-Expression (& {
     (zoxide init --cmd cd powershell | Out-String)
 })
 
+# Fix modifyOtherKeys not cleaning up properly with ssh
+if ($env:SSH_CONNECTION) {
+    function nvim {
+        try {
+            & nvim.exe @args
+        }
+        finally {
+            [Console]::Write("`e[>4;0m")
+        }
+    }
+}
+
 # Zellij editor
 function zedit {
     param(
