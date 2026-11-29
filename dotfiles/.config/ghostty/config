@@ -5,4 +5,5 @@ font-size = 16
 macos-option-as-alt = true
 theme = Midnight Arcade
 keybind = cmd+c=copy_to_clipboard
-shell-integration-features = ssh-env,ssh-terminfo,sudo
+term = xterm-256color
+shell-integration-features = no-ssh-env,no-ssh-terminfo
